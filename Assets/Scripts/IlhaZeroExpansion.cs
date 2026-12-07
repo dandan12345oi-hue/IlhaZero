@@ -19,12 +19,14 @@ public sealed partial class IlhaZeroGame {
     void BuildIsland(){
         var asset=Resources.Load<TextAsset>("IslandMap"); if(!asset){Debug.LogError("IslandMap ausente");return;}
         island=JsonUtility.FromJson<Island>(asset.text);
+        if(island==null||island.blocks==null||island.vehicles==null)throw new InvalidOperationException("IslandMap invalido");
         var sea=Block("Mar exterior",new Vector3(0,-1.05f,0),new Vector3(800,.2f,800),new Color(.12f,.33f,.42f));
         sea.GetComponent<Collider>().enabled=false;
         foreach(var b in island.blocks){
             Color color;if(!ColorUtility.TryParseHtmlString("#"+b.color,out color))color=Color.gray;
             var go=Block(b.name,new Vector3(b.x,b.y,b.z),new Vector3(b.w,b.h,b.d),color);
             if(!b.solid){go.GetComponent<Collider>().enabled=false;}
+            ApplyRecoveredSurface(go,b);
         }
     }
     void InitExpansion(){
@@ -35,9 +37,11 @@ public sealed partial class IlhaZeroGame {
         Application.targetFrameRate=fps;
         audioSource=gameObject.AddComponent<AudioSource>();effects=new[]{MakeSound("Tiro",.12f,0),MakeSound("Explosão",.65f,1),MakeSound("Cura",.30f,2)};
         cam.transform.SetPositionAndRotation(new Vector3(16,15,-21),Quaternion.Euler(26,-33,0));
-        var g=new GameObject("Chuva");rain=g.AddComponent<ParticleSystem>();var main=rain.main;main.loop=true;main.startLifetime=1.1f;main.startSpeed=20;main.startSize=.035f;main.maxParticles=700;main.simulationSpace=ParticleSystemSimulationSpace.World;
+        ApplyRecoveredSky();
+        try { var g=new GameObject("Chuva");rain=g.AddComponent<ParticleSystem>();var main=rain.main;main.loop=true;main.startLifetime=1.1f;main.startSpeed=20;main.startSize=.035f;main.maxParticles=700;main.simulationSpace=ParticleSystemSimulationSpace.World;
         var em=rain.emission;em.rateOverTime=0;var shape=rain.shape;shape.shapeType=ParticleSystemShapeType.Box;shape.scale=new Vector3(24,.1f,24);g.transform.rotation=Quaternion.Euler(90,0,0);
-        var renderer=rain.GetComponent<ParticleSystemRenderer>();renderer.renderMode=ParticleSystemRenderMode.Stretch;renderer.lengthScale=4;renderer.sharedMaterial=Mat(new Color(.65f,.75f,.85f),true);rain.Play();
+        var renderer=rain.GetComponent<ParticleSystemRenderer>();if(renderer){renderer.renderMode=ParticleSystemRenderMode.Stretch;renderer.lengthScale=4;renderer.sharedMaterial=Mat(new Color(.65f,.75f,.85f),true);rain.Play();}
+        } catch(Exception ex){Debug.LogWarning("Chuva indisponivel: "+ex);if(rain)Destroy(rain.gameObject);rain=null;}
     }
     AudioClip MakeSound(string name,float duration,int kind){
         int n=Mathf.CeilToInt(22050*duration);var data=new float[n];var r=new System.Random(23+kind);
