@@ -35,9 +35,12 @@ public sealed partial class IlhaZeroGame {
         sensitivity=Mathf.Clamp(PlayerPrefs.GetFloat("iz.sens",1),.4f,2);
         address=PlayerPrefs.GetString("iz.host",address); nickname=PlayerPrefs.GetString("iz.name",nickname);
         Application.targetFrameRate=fps;
-        audioSource=gameObject.AddComponent<AudioSource>();effects=new[]{MakeSound("Tiro",.12f,0),MakeSound("Explosão",.65f,1),MakeSound("Cura",.30f,2)};
         cam.transform.SetPositionAndRotation(new Vector3(16,15,-21),Quaternion.Euler(26,-33,0));
-        ApplyRecoveredSky();
+        try { ApplyRecoveredSky(); } catch(Exception ex){Debug.LogWarning("Arte opcional indisponivel: "+ex);}
+        try {
+            audioSource=gameObject.AddComponent<AudioSource>();
+            effects=new[]{MakeSound("Tiro",.12f,0),MakeSound("Explosão",.65f,1),MakeSound("Cura",.30f,2)};
+        } catch(Exception ex){effects=null;Debug.LogWarning("Audio opcional indisponivel: "+ex);}
         try { var g=new GameObject("Chuva");rain=g.AddComponent<ParticleSystem>();var main=rain.main;main.loop=true;main.startLifetime=1.1f;main.startSpeed=20;main.startSize=.035f;main.maxParticles=700;main.simulationSpace=ParticleSystemSimulationSpace.World;
         var em=rain.emission;em.rateOverTime=0;var shape=rain.shape;shape.shapeType=ParticleSystemShapeType.Box;shape.scale=new Vector3(24,.1f,24);g.transform.rotation=Quaternion.Euler(90,0,0);
         var renderer=rain.GetComponent<ParticleSystemRenderer>();if(renderer){renderer.renderMode=ParticleSystemRenderMode.Stretch;renderer.lengthScale=4;renderer.sharedMaterial=Mat(new Color(.65f,.75f,.85f),true);rain.Play();}
@@ -49,7 +52,7 @@ public sealed partial class IlhaZeroGame {
             data[i]=kind==2?Mathf.Sin(t*2*Mathf.PI*(480+700*t))*env*.2f: (noise*.55f+Mathf.Sin(t*2*Mathf.PI*(kind==0?140:48))*.45f)*env*.55f;}
         var clip=AudioClip.Create(name,n,1,22050,false);clip.SetData(data,0);return clip;
     }
-    public void PlayEffect(int kind,Vector3 pos){if(effects==null||kind<0||kind>=effects.Length)return;AudioSource.PlayClipAtPoint(effects[kind],pos,.65f);}
+    public void PlayEffect(int kind,Vector3 pos){if(effects==null||kind<0||kind>=effects.Length||!effects[kind])return;AudioSource.PlayClipAtPoint(effects[kind],pos,.65f);}
     void SaveSettings(){PlayerPrefs.SetInt("iz.skin",skin);PlayerPrefs.SetInt("iz.fps",fps);PlayerPrefs.SetFloat("iz.sens",sensitivity);PlayerPrefs.SetString("iz.host",address);PlayerPrefs.SetString("iz.name",nickname);PlayerPrefs.Save();Application.targetFrameRate=fps;}
     void StartOffline(bool training){
         SaveSettings();mode=training?3:1;elapsed=0;ended=false;
@@ -105,6 +108,7 @@ public sealed partial class IlhaZeroGame {
     }
     void DrawLobby(){
         GUI.skin.label.fontSize=Mathf.Max(13,Screen.height/34);GUI.skin.button.fontSize=GUI.skin.label.fontSize;GUI.skin.box.fontSize=GUI.skin.label.fontSize;
+        DrawRecoveredLobbyArt();
         GUI.Box(R(.12f,.06f,.76f,.88f),"ILHA ZERO  /  OPERAÇÃO REALISTA");
         GUI.Label(R(.17f,.15f,.31f,.06f),"Operador:");nickname=GUI.TextField(R(.17f,.21f,.31f,.065f),nickname,24);
         GUI.Label(R(.17f,.30f,.31f,.06f),"Uniforme: "+new[]{"Selva","Deserto","Urbano","Ártico"}[skin]);
@@ -124,7 +128,13 @@ public sealed partial class IlhaZeroGame {
         if(GUI.Button(R(.52f,.61f,.31f,.09f),"ENTRAR ONLINE"))BeginOnline();
         GUI.enabled=true;
         if(mode==2&&GUI.Button(R(.52f,.72f,.31f,.075f),"Cancelar conexão"))Restart();
-        GUI.Label(R(.17f,.83f,.66f,.09f),status==""?"Mapa original • servidor independente • v0.2":status);
+        if(mode==0 && Resources.Load<GameObject>("Recovered/models/realista/ak47")) {
+            string rifle=PlayerPrefs.GetString("iz.rifleVisual","scarl");
+            if(GUI.Button(R(.52f,.72f,.15f,.075f),"Rifle: "+rifle.ToUpperInvariant())) PlayerPrefs.SetString("iz.rifleVisual",rifle=="scarl"?"ak47":rifle=="ak47"?"m4a1":"scarl");
+            string carbine=PlayerPrefs.GetString("iz.carbineVisual","mp5a5");
+            if(GUI.Button(R(.68f,.72f,.15f,.075f),"Arma: "+carbine.ToUpperInvariant())) PlayerPrefs.SetString("iz.carbineVisual",carbine=="mp5a5"?"vss":"mp5a5");
+        }
+        GUI.Label(R(.17f,.83f,.66f,.09f),status==""?"Mapa em migração • servidor independente • v0.2.2":status);
     }
     void DrawMiniMap(){
         if(inventory||settings||player==null)return;
@@ -207,6 +217,8 @@ public sealed partial class IZActor {
         if(weaponVisual)Destroy(weaponVisual);
         string[] names={"scarl","mp5a5","shotgun","awm"};
         var prefab=Resources.Load<GameObject>("Weapons/"+names[weapon]);
+        if(human && weapon==0) { string variant=PlayerPrefs.GetString("iz.rifleVisual","scarl"); if(variant=="ak47"||variant=="m4a1"){var recovered=Resources.Load<GameObject>("Recovered/models/realista/"+variant);if(recovered)prefab=recovered;} }
+        if(human && weapon==1 && PlayerPrefs.GetString("iz.carbineVisual","mp5a5")=="vss"){var recovered=Resources.Load<GameObject>("Recovered/models/realista/vss");if(recovered)prefab=recovered;}
         if(prefab){weaponVisual=Instantiate(prefab,transform);var rs=weaponVisual.GetComponentsInChildren<Renderer>();if(rs.Length>0){Bounds b=rs[0].bounds;foreach(var r in rs)b.Encapsulate(r.bounds);float max=Mathf.Max(b.size.x,b.size.y,b.size.z);if(max>.001f)weaponVisual.transform.localScale*=.78f/max;}}
         else{weaponVisual=GameObject.CreatePrimitive(PrimitiveType.Cube);weaponVisual.transform.SetParent(transform,false);weaponVisual.transform.localScale=new Vector3(.11f,.15f,.65f);weaponVisual.GetComponent<Renderer>().material.color=new Color(.15f,.16f,.15f);}
         weaponVisual.transform.localPosition=new Vector3(.32f,1.15f,.33f);
