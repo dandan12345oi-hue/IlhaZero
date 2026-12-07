@@ -30,12 +30,13 @@ public sealed partial class IlhaZeroGame : MonoBehaviour {
         new GameObject("Ilha Zero runtime").AddComponent<IlhaZeroGame>();
     }
     string startupFailure;
+    string startupStage = "boot";
     void Awake() {
         if (Instance && Instance != this) { Destroy(gameObject); return; }
         Instance=this;
         try { InitializeGame(); }
         catch (Exception ex) {
-            startupFailure = ex.GetType().Name + ": " + ex.Message;
+            startupFailure = startupStage + "\n" + ex.ToString();
             Debug.LogException(ex);
         }
     }
@@ -51,10 +52,13 @@ public sealed partial class IlhaZeroGame : MonoBehaviour {
         RenderSettings.fogMode=FogMode.Linear; RenderSettings.fogStartDistance=65; RenderSettings.fogEndDistance=170;
         var g=new GameObject("Sun"); sun=g.AddComponent<Light>(); sun.type=LightType.Directional; sun.intensity=1.15f; g.transform.rotation=Quaternion.Euler(42,-35,0);
         var c=new GameObject("TPS Camera"); c.tag="MainCamera"; cam=c.AddComponent<Camera>(); c.AddComponent<AudioListener>(); cam.fieldOfView=65; cam.farClipPlane=220;
+        startupStage = "mapa / construcoes";
         BuildWorld();
+        startupStage = "zona segura / materiais";
         ring=new GameObject("Safe zone").AddComponent<LineRenderer>(); ring.useWorldSpace=true;ring.loop=true;ring.positionCount=96;ring.startWidth=ring.endWidth=.18f;
         ring.material=Mat(new Color(.25f,.8f,1),true); tracerMaterial=Mat(new Color(1,.8f,.25f),true);
         UpdateZone();
+        startupStage = "audio / clima / lobby";
         InitExpansion();
         if (island == null || island.blocks == null || island.vehicles == null) throw new InvalidOperationException("IslandMap is missing or invalid.");
         Debug.Log("Ilha Zero runtime: lobby ready");
@@ -65,7 +69,10 @@ public sealed partial class IlhaZeroGame : MonoBehaviour {
         var m=template?new Material(template):new Material(s);m.color=color;return m;
     }
     GameObject Block(string name,Vector3 p,Vector3 scale,Color color,PrimitiveType kind=PrimitiveType.Cube) {
-        var g=GameObject.CreatePrimitive(kind);g.name=name;g.transform.position=p;g.transform.localScale=scale;g.GetComponent<Renderer>().sharedMaterial=Mat(color);return g;
+        var g=GameObject.CreatePrimitive(kind);g.name=name;g.transform.position=p;g.transform.localScale=scale;
+        var renderer=g.GetComponent<MeshRenderer>(); if(!renderer) throw new InvalidOperationException("MeshRenderer ausente: "+name);
+        if(!g.GetComponent<Collider>()) { if(kind==PrimitiveType.Sphere) g.AddComponent<SphereCollider>(); else if(kind==PrimitiveType.Capsule||kind==PrimitiveType.Cylinder) g.AddComponent<CapsuleCollider>(); else g.AddComponent<BoxCollider>(); }
+        renderer.sharedMaterial=Mat(color);return g;
     }
     void BuildWorld() { BuildIsland(); }
     IZActor SpawnActor(Vector3 pos,bool human,int preferredSkin=-1) {
@@ -183,7 +190,7 @@ public sealed partial class IlhaZeroGame : MonoBehaviour {
     void OnGUI(){
         if (startupFailure != null) {
             GUI.Box(R(.08f,.12f,.84f,.76f), "Ilha Zero - erro de inicializacao");
-            GUI.Label(R(.12f,.25f,.76f,.35f), startupFailure);
+            GUI.TextArea(R(.12f,.20f,.76f,.40f), startupFailure);
             if (GUI.Button(R(.34f,.64f,.32f,.12f), "Tentar novamente")) Restart();
             return;
         }
