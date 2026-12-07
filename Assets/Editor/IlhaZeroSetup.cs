@@ -32,17 +32,42 @@ public static class IlhaZeroSetup {
         EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(ScenePath,true)};
         CreateMaterial("LitTemplate","Standard");
         CreateMaterial("UnlitTemplate","Unlit/Color");
+        PrepareRecoveredArt();
         BuildAnimationController();
         PlayerSettings.productName="Ilha Zero";
         PlayerSettings.companyName="Ilha Zero Studio";
         PlayerSettings.defaultInterfaceOrientation=UIOrientation.LandscapeLeft;
         PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android,"com.ilhazero.prototype");
-        PlayerSettings.bundleVersion="0.2.1";
-        PlayerSettings.Android.bundleVersionCode=3;
+        PlayerSettings.bundleVersion="0.2.2";
+        PlayerSettings.Android.bundleVersionCode=4;
         PlayerSettings.Android.forceInternetPermission=true;
         // Runtime uses the legacy Input API. The default Unity input system is sufficient.
         AssetDatabase.SaveAssets();
         Debug.Log("Ilha Zero: cena pronta. Pressione Play.");
+    }
+    static void PrepareRecoveredArt() {
+        const string prefix="Assets/Resources/Recovered/art/pbr/";
+        foreach (string name in new[]{"ground-albedo","ground-normal","ground-roughness"}) {
+            var importer=AssetImporter.GetAtPath(prefix+name+".png") as TextureImporter;
+            if(importer==null)continue;
+            importer.wrapMode=TextureWrapMode.Repeat;
+            importer.mipmapEnabled=true;
+            importer.maxTextureSize=2048;
+            if(name=="ground-normal")importer.textureType=TextureImporterType.NormalMap;
+            if(name=="ground-roughness")importer.sRGBTexture=false;
+            importer.SaveAndReimport();
+        }
+        var sky=AssetDatabase.LoadAssetAtPath<Texture2D>(prefix+"sky.hdr");
+        if(sky){
+            var shader=Shader.Find("Skybox/Panoramic");
+            if(shader){
+                const string path="Assets/Resources/RecoveredSky.mat";
+                var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+                if(!mat){mat=new Material(shader);AssetDatabase.CreateAsset(mat,path);}
+                mat.SetTexture("_MainTex",sky);
+                EditorUtility.SetDirty(mat);
+            }
+        }
     }
     static void CreateMaterial(string name,string shader) {
         string path="Assets/Resources/"+name+".mat";
