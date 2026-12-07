@@ -1,0 +1,292 @@
+[
+  {
+    "path": "assets/public/art/costa-lobby.webp",
+    "bytes": 143112,
+    "crc": "0029f89a"
+  },
+  {
+    "path": "assets/public/art/pbr/ground-albedo.webp",
+    "bytes": 603588,
+    "crc": "47b3fae6"
+  },
+  {
+    "path": "assets/public/art/pbr/ground-normal.webp",
+    "bytes": 607552,
+    "crc": "64463b28"
+  },
+  {
+    "path": "assets/public/art/pbr/ground-roughness.webp",
+    "bytes": 314044,
+    "crc": "55121cd4"
+  },
+  {
+    "path": "assets/public/art/pbr/sky.hdr",
+    "bytes": 1435119,
+    "crc": "efaf0ab3"
+  },
+  {
+    "path": "assets/public/assets/index-DitoZuUV.css",
+    "bytes": 12053,
+    "crc": "9eb8bf08"
+  },
+  {
+    "path": "assets/public/cordova.js",
+    "bytes": 0,
+    "crc": "00000000"
+  },
+  {
+    "path": "assets/public/cordova_plugins.js",
+    "bytes": 0,
+    "crc": "00000000"
+  },
+  {
+    "path": "assets/public/fonts/OFL-Barlow-Condensed.txt",
+    "bytes": 4377,
+    "crc": "2c731687"
+  },
+  {
+    "path": "assets/public/fonts/barlow-condensed-bold.woff2",
+    "bytes": 14888,
+    "crc": "feacbb6d"
+  },
+  {
+    "path": "assets/public/models/expansion/airfield.glb",
+    "bytes": 1271328,
+    "crc": "2f083e67"
+  },
+  {
+    "path": "assets/public/models/expansion/bermuda.glb",
+    "bytes": 2616848,
+    "crc": "1f9c07cd"
+  },
+  {
+    "path": "assets/public/models/expansion/clock.glb",
+    "bytes": 1184468,
+    "crc": "e7a6b4da"
+  },
+  {
+    "path": "assets/public/models/expansion/flash.glb",
+    "bytes": 2398552,
+    "crc": "a0e1319e"
+  },
+  {
+    "path": "assets/public/models/expansion/frag.glb",
+    "bytes": 1363972,
+    "crc": "4b60c1c9"
+  },
+  {
+    "path": "assets/public/models/expansion/girl.glb",
+    "bytes": 976972,
+    "crc": "e2c7b505"
+  },
+  {
+    "path": "assets/public/models/expansion/ground.jpg",
+    "bytes": 269293,
+    "crc": "d8bf4213"
+  },
+  {
+    "path": "assets/public/models/expansion/hangar.glb",
+    "bytes": 4011548,
+    "crc": "354c06f7"
+  },
+  {
+    "path": "assets/public/models/expansion/mansion.glb",
+    "bytes": 3272036,
+    "crc": "f297ae43"
+  },
+  {
+    "path": "assets/public/models/expansion/peak.glb",
+    "bytes": 3761832,
+    "crc": "08bedda0"
+  },
+  {
+    "path": "assets/public/models/expansion/road.jpg",
+    "bytes": 38110,
+    "crc": "24bd0fb9"
+  },
+  {
+    "path": "assets/public/models/expansion/sakura.glb",
+    "bytes": 1102592,
+    "crc": "9e3fdaa9"
+  },
+  {
+    "path": "assets/public/models/expansion/warehouse.glb",
+    "bytes": 311552,
+    "crc": "6ff06487"
+  },
+  {
+    "path": "assets/public/models/expansion/wukong.glb",
+    "bytes": 1060348,
+    "crc": "801d1a92"
+  },
+  {
+    "path": "assets/public/models/military/9mm.glb",
+    "bytes": 2936708,
+    "crc": "363822e4"
+  },
+  {
+    "path": "assets/public/models/military/abandoned.glb",
+    "bytes": 27601312,
+    "crc": "ab631bae"
+  },
+  {
+    "path": "assets/public/models/military/makarov.glb",
+    "bytes": 6413132,
+    "crc": "618840c4"
+  },
+  {
+    "path": "assets/public/models/military/manifest.json",
+    "bytes": 2617,
+    "crc": "420145a8"
+  },
+  {
+    "path": "assets/public/models/military/navy.glb",
+    "bytes": 2755500,
+    "crc": "6e226366"
+  },
+  {
+    "path": "assets/public/models/military/python.glb",
+    "bytes": 2368980,
+    "crc": "7c4f0b9f"
+  },
+  {
+    "path": "assets/public/models/military/rainier.glb",
+    "bytes": 24746768,
+    "crc": "903234dd"
+  },
+  {
+    "path": "assets/public/models/military/soldier.glb",
+    "bytes": 8372980,
+    "crc": "759c8b97"
+  },
+  {
+    "path": "assets/public/models/operator-0.glb",
+    "bytes": 1600204,
+    "crc": "d67448fc"
+  },
+  {
+    "path": "assets/public/models/operator-0.png",
+    "bytes": 15094,
+    "crc": "1bda4b6f"
+  },
+  {
+    "path": "assets/public/models/operator-1.glb",
+    "bytes": 1617984,
+    "crc": "5d39e549"
+  },
+  {
+    "path": "assets/public/models/operator-1.png",
+    "bytes": 18309,
+    "crc": "c6d84c9c"
+  },
+  {
+    "path": "assets/public/models/operator-2.glb",
+    "bytes": 1188952,
+    "crc": "aeec5cc9"
+  },
+  {
+    "path": "assets/public/models/operator-2.png",
+    "bytes": 14765,
+    "crc": "2a8dbf3e"
+  },
+  {
+    "path": "assets/public/models/operator-3.glb",
+    "bytes": 461672,
+    "crc": "c5ca0930"
+  },
+  {
+    "path": "assets/public/models/operator-3.png",
+    "bytes": 10206,
+    "crc": "9cf8acbb"
+  },
+  {
+    "path": "assets/public/models/realista/ak47.glb",
+    "bytes": 537604,
+    "crc": "adae3fc8"
+  },
+  {
+    "path": "assets/public/models/realista/awm.glb",
+    "bytes": 122700,
+    "crc": "ff96aca2"
+  },
+  {
+    "path": "assets/public/models/realista/m4a1.glb",
+    "bytes": 785648,
+    "crc": "b4947b93"
+  },
+  {
+    "path": "assets/public/models/realista/mp5a5.glb",
+    "bytes": 84528,
+    "crc": "c247f292"
+  },
+  {
+    "path": "assets/public/models/realista/operador.glb",
+    "bytes": 3094592,
+    "crc": "761546ca"
+  },
+  {
+    "path": "assets/public/models/realista/p226.glb",
+    "bytes": 75592,
+    "crc": "fcfa7291"
+  },
+  {
+    "path": "assets/public/models/realista/scarl.glb",
+    "bytes": 178048,
+    "crc": "5df4bb6a"
+  },
+  {
+    "path": "assets/public/models/realista/shotgun.glb",
+    "bytes": 598804,
+    "crc": "f76faeb4"
+  },
+  {
+    "path": "assets/public/models/realista/vss.glb",
+    "bytes": 100852,
+    "crc": "33328941"
+  },
+  {
+    "path": "assets/public/models/skins/girl.glb",
+    "bytes": 1124416,
+    "crc": "bf7d6fd4"
+  },
+  {
+    "path": "assets/public/models/skins/sakura.glb",
+    "bytes": 1262312,
+    "crc": "0cffbc8e"
+  },
+  {
+    "path": "assets/public/models/skins/soldier.glb",
+    "bytes": 8749488,
+    "crc": "0a1fdedb"
+  },
+  {
+    "path": "assets/public/models/skins/wukong.glb",
+    "bytes": 1185076,
+    "crc": "578fb417"
+  },
+  {
+    "path": "assets/public/models/weapons.json",
+    "bytes": 3572,
+    "crc": "47833978"
+  },
+  {
+    "path": "assets/public/models/CREDITOS.txt",
+    "bytes": 4618,
+    "crc": "4e0e27d8"
+  },
+  {
+    "path": "assets/public/models/realista/patrulheiro.glb",
+    "bytes": 4532132,
+    "crc": "8091cca0"
+  },
+  {
+    "path": "assets/public/assets/index-D8Rk_vJb.js",
+    "bytes": 679010,
+    "crc": "58768f49"
+  },
+  {
+    "path": "assets/public/index.html",
+    "bytes": 609,
+    "crc": "b2b87a89"
+  }
+]

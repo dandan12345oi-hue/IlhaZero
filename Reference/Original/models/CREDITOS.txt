@@ -1,0 +1,73 @@
+Operadores: Synty Studios — SIDEKICK Starter Unity 2021.3 v1.0.4, fornecido pelo usuário.
+Starter_01 a Starter_04: malhas e mapas de cores convertidos para GLB, com esqueleto reduzido e retratos derivados.
+Licença: a licença original do pacote Synty se aplica; esta entrega não concede direitos de redistribuição dos assets separadamente. Mantenha o projeto-fonte em repositório privado e verifique os termos do pacote antes de publicar.
+Armas: modelos visuais procedurais originais do projeto Ilha Zero; nenhum asset Sketchfab foi baixado nesta versão.
+
+
+MODELOS MILITARES — arquivos fornecidos pelo usuário; modificados (texturas reduzidas, orientação, escala e remoção de elementos de apresentação).
+
+Makarov PM — Martin Trafas (https://sketchfab.com/Bexxie)
+https://sketchfab.com/3d-models/makarov-pm-dbf03ce95c834cb7b07edba799dcd46a
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Revolver Navy Colt 1851 Silver — Johan Pindeville (https://sketchfab.com/johanpindeville)
+https://sketchfab.com/3d-models/revolver-navy-colt-1851-silver-c254bb8ee01a4d9db9e6bbdc652d6c11
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+GameReady: Colt Python Revolver — HYQQM (https://sketchfab.com/HYQQM)
+https://sketchfab.com/3d-models/gameready-colt-python-revolver-3def6e3980e64dfa832f298004ce1b94
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+9 mm — Slava Zemlyanik (https://sketchfab.com/reijin)
+https://sketchfab.com/3d-models/9-mm-5124e7fe60fb4d3ab62460609d23f365
+SKETCHFAB Standard (https://sketchfab.com/licenses)
+
+RAINIER AK - 3D — skartemka (https://sketchfab.com/skartemka)
+https://sketchfab.com/3d-models/rainier-ak-3d-57aef8cdf42046a39f1ad9b428756213
+CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)
+
+Abandoned | Building | Shop | Old | House — Erroratten (https://sketchfab.com/erroratten)
+https://sketchfab.com/3d-models/abandoned-building-shop-old-house-0ed14367314946b298d9a58db66da040
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Russian Soldier — Bzovius (https://sketchfab.com/Bzovius)
+https://sketchfab.com/3d-models/russian-soldier-66df4b2856194d40a546afe2d1d77cfe
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Rainier AK: uso não comercial. 9 mm: licença Sketchfab Standard; não redistribuir o arquivo 3D isolado ou extraível sem autorização; confirmar direitos antes de publicar código-fonte/APK. Consulte as condições da licença. O pacote é destinado ao desenvolvimento privado do usuário.
+
+
+EXPANSÃO — origem: ZIPs fornecidos pelo usuário; sem licença documentada nos pacotes. Verifique direitos antes de publicar ou redistribuir.
+character-jump.zip
+grenade.zip
+flashbang-grenade.zip
+free-fire-old-peak-house-by-no-rules-yt.zip
+free-fire-old-hangar-3d-model.zip
+wukong-free-fire.zip
+free-fire-clocktower-3d-model-by-ffxn.zip
+scene-not-in-streamer-free-fire-bermuda.zip
+free-fire-girl-model.zip
+free-fire-golden-sakura-bundel-by-ffxn.zip
+
+REVISÃO DE ARTE MILITAR REALISTA — modelos e materiais integrados localmente
+
+Operador base: “FREE [Military Soldier] RIGGED”, BAMEN, CC BY 4.0.
+https://sketchfab.com/3d-models/free-military-soldier-rigged-e9c56308a67d4a3db62e914fafa4d198
+O GLB de referência veio de cktang88/3d-fps, com animações retargeteadas da Universal Animation Library 1 e 2, Quaternius (CC0), e clipes 100STYLE de Ian Mason, Sebastian Starke e Taku Komura (CC BY 4.0).
+https://quaternius.com/packs/universalanimationlibrary.html
+https://zenodo.org/records/8127870
+https://github.com/cktang88/3d-fps#credits--licences
+Ilha Zero aplica novos uniformes, escalas, transições e encaixes de arma sobre esse rig.
+
+Armas: créditos individuais em weapons.json. Modelos do Operation Steel Tide foram obtidos no espelho cktang88/3d-fps e integrados com transformação de orientação e encaixes de empunhadura. AK simplificado para a renderização móvel.
+https://github.com/AetherRadar/operation-steel-tide
+https://github.com/cktang88/3d-fps#credits--licences
+
+Solo: Ground 037, ambientCG, CC0, mapas de cor/relevo/aspereza convertidos para WebP.
+https://ambientcg.com/view?id=Ground037
+Céu: Kloofendal 48d Partly Cloudy (Pure Sky), Greg Zaal e Jarod Guest, Poly Haven, CC0.
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+Modelo de patrulha: “Military tactical suit (LowPolyGameReady)”, DanlyVostok (1799danly), CC BY 4.0.
+https://sketchfab.com/3d-models/military-tactical-suit-lowpolygameready-ef698ce36b1545a78ce592dd3db4c7ed
+GLB obtido no espelho cktang88/3d-fps. Ilha Zero recalibra a escala, os materiais e adapta os clipes do esqueleto principal.

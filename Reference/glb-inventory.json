@@ -1,0 +1,355 @@
+[
+  {
+    "path": "models/expansion/airfield.glb",
+    "bytes": 1271328,
+    "meshes": 2,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/expansion/bermuda.glb",
+    "bytes": 2616848,
+    "meshes": 2,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/expansion/clock.glb",
+    "bytes": 1184468,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/expansion/flash.glb",
+    "bytes": 2398552,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/expansion/frag.glb",
+    "bytes": 1363972,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/expansion/girl.glb",
+    "bytes": 976972,
+    "meshes": 6,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/expansion/hangar.glb",
+    "bytes": 4011548,
+    "meshes": 4,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/expansion/mansion.glb",
+    "bytes": 3272036,
+    "meshes": 4,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/expansion/peak.glb",
+    "bytes": 3761832,
+    "meshes": 5,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/expansion/sakura.glb",
+    "bytes": 1102592,
+    "meshes": 6,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/expansion/warehouse.glb",
+    "bytes": 311552,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/expansion/wukong.glb",
+    "bytes": 1060348,
+    "meshes": 5,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/military/9mm.glb",
+    "bytes": 2936708,
+    "meshes": 8,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/military/abandoned.glb",
+    "bytes": 27601312,
+    "meshes": 8,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/military/makarov.glb",
+    "bytes": 6413132,
+    "meshes": 10,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/military/navy.glb",
+    "bytes": 2755500,
+    "meshes": 10,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/military/python.glb",
+    "bytes": 2368980,
+    "meshes": 15,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/military/rainier.glb",
+    "bytes": 24746768,
+    "meshes": 136,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/military/soldier.glb",
+    "bytes": 8372980,
+    "meshes": 4,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/operator-0.glb",
+    "bytes": 1600204,
+    "meshes": 1,
+    "skins": 1,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/operator-1.glb",
+    "bytes": 1617984,
+    "meshes": 1,
+    "skins": 1,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/operator-2.glb",
+    "bytes": 1188952,
+    "meshes": 1,
+    "skins": 1,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/operator-3.glb",
+    "bytes": 461672,
+    "meshes": 1,
+    "skins": 1,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/realista/ak47.glb",
+    "bytes": 537604,
+    "meshes": 11,
+    "skins": 0,
+    "animations": [],
+    "extensions": [
+      "EXT_texture_webp"
+    ]
+  },
+  {
+    "path": "models/realista/awm.glb",
+    "bytes": 122700,
+    "meshes": 4,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/realista/m4a1.glb",
+    "bytes": 785648,
+    "meshes": 19,
+    "skins": 0,
+    "animations": [],
+    "extensions": [
+      "EXT_texture_webp"
+    ]
+  },
+  {
+    "path": "models/realista/mp5a5.glb",
+    "bytes": 84528,
+    "meshes": 6,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/realista/operador.glb",
+    "bytes": 3094592,
+    "meshes": 1,
+    "skins": 1,
+    "animations": [
+      "aim_crouch_idle",
+      "aim_crouch_walk",
+      "aim_idle",
+      "aim_run",
+      "aim_sprint",
+      "aim_walk",
+      "crouch_idle",
+      "crouch_walk",
+      "death",
+      "downed",
+      "heal",
+      "hit",
+      "idle",
+      "interact",
+      "jump_land",
+      "jump_loop",
+      "jump_start",
+      "melee",
+      "pickup",
+      "prone_crawl",
+      "prone_idle",
+      "ready_crouch_idle",
+      "ready_crouch_walk",
+      "ready_idle",
+      "ready_run",
+      "ready_sprint",
+      "ready_walk",
+      "reload",
+      "revive_kneel",
+      "revived",
+      "run",
+      "shoot",
+      "slide_exit",
+      "slide_loop",
+      "slide_start",
+      "sprint",
+      "throw",
+      "walk",
+      "mocap_walk_F@1.1733",
+      "mocap_walk_B@0.7285",
+      "mocap_walk_L@0.7455",
+      "mocap_walk_R@0.7148",
+      "mocap_jog_F@1.7529",
+      "mocap_jog_B@1.3664",
+      "mocap_run_F@2.8652",
+      "mocap_run2_F@2.0049",
+      "mocap_crouch_F@0.6906",
+      "mocap_crouch_B@0.5448",
+      "mocap_crouch_L@0.6225",
+      "mocap_crouch_R@0.6382"
+    ],
+    "extensions": []
+  },
+  {
+    "path": "models/realista/p226.glb",
+    "bytes": 75592,
+    "meshes": 4,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/realista/scarl.glb",
+    "bytes": 178048,
+    "meshes": 10,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/realista/shotgun.glb",
+    "bytes": 598804,
+    "meshes": 1,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/realista/vss.glb",
+    "bytes": 100852,
+    "meshes": 4,
+    "skins": 0,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/skins/girl.glb",
+    "bytes": 1124416,
+    "meshes": 6,
+    "skins": 1,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/skins/sakura.glb",
+    "bytes": 1262312,
+    "meshes": 6,
+    "skins": 1,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/skins/soldier.glb",
+    "bytes": 8749488,
+    "meshes": 1,
+    "skins": 1,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/skins/wukong.glb",
+    "bytes": 1185076,
+    "meshes": 5,
+    "skins": 1,
+    "animations": [],
+    "extensions": []
+  },
+  {
+    "path": "models/realista/patrulheiro.glb",
+    "bytes": 4532132,
+    "meshes": 15,
+    "skins": 1,
+    "animations": [],
+    "extensions": [
+      "EXT_texture_webp"
+    ]
+  }
+]

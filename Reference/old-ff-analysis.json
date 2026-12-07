@@ -1,0 +1,11 @@
+{
+  "apk_bytes": 229523456,
+  "zip_central_directory_valid": false,
+  "local_headers": 13823,
+  "crc_valid": 13822,
+  "bad": 1,
+  "il2cpp_metadata_version": 23,
+  "native_libil2cpp_present": false,
+  "native_entries_present": false,
+  "source": "local ZIP headers; no native decompilation executed"
+}

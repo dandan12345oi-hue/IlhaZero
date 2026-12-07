@@ -1,0 +1,52 @@
+name: Compilar Ilha Zero Android
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ilhazero-android
+  cancel-in-progress: false
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Validar licenca
+        shell: bash
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if [[ -z "$UNITY_EMAIL" || -z "$UNITY_PASSWORD" || ( -z "$UNITY_LICENSE" && -z "$UNITY_SERIAL" ) ]]; then
+            echo "::error::Configure os secrets Unity conforme o guia do GameCI."
+            exit 1
+          fi
+      - name: Compilar Android ARM64
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: .
+          unityVersion: 6000.0.32f1
+          targetPlatform: Android
+          androidExportType: androidPackage
+          buildMethod: IlhaZeroCloudBuild.Run
+      - name: Conferir APK
+        run: |
+          test -s Builds/IlhaZero-0.2-arm64.apk
+          unzip -tq Builds/IlhaZero-0.2-arm64.apk
+          unzip -Z1 Builds/IlhaZero-0.2-arm64.apk | grep -Fx 'lib/arm64-v8a/libil2cpp.so'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IlhaZero-0.2-arm64
+          path: Builds/IlhaZero-0.2-arm64.apk
+          if-no-files-found: error
+          retention-days: 14

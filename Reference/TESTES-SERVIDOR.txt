@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: lobby, limits, spawn, start and late join
+ok 1 - lobby, limits, spawn, start and late join
+  ---
+  duration_ms: 9.918871
+  type: 'test'
+  ...
+# Subtest: authoritative movement, clamp and collision
+ok 2 - authoritative movement, clamp and collision
+  ---
+  duration_ms: 1.088028
+  type: 'test'
+  ...
+# Subtest: server damage, ammunition, reload, armor, elimination
+ok 3 - server damage, ammunition, reload, armor, elimination
+  ---
+  duration_ms: 2.56235
+  type: 'test'
+  ...
+# Subtest: airborne, landing, weapon swap and vehicle ownership
+ok 4 - airborne, landing, weapon swap and vehicle ownership
+  ---
+  duration_ms: 6.736001
+  type: 'test'
+  ...
+# Subtest: disconnect clears ownership and ends active match
+ok 5 - disconnect clears ownership and ends active match
+  ---
+  duration_ms: 0.883398
+  type: 'test'
+  ...
+# Subtest: two real TCP clients receive snapshots
+ok 6 - two real TCP clients receive snapshots
+  ---
+  duration_ms: 52.620187
+  type: 'test'
+  ...
+# Subtest: loot cap and zone damage
+ok 7 - loot cap and zone damage
+  ---
+  duration_ms: 2.117907
+  type: 'test'
+  ...
+# Subtest: grenades have server fuse and inventory cost
+ok 8 - grenades have server fuse and inventory cost
+  ---
+  duration_ms: 4.196925
+  type: 'test'
+  ...
+# Subtest: room cap and nonfinite inputs
+ok 9 - room cap and nonfinite inputs
+  ---
+  duration_ms: 1.249873
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 196.650681

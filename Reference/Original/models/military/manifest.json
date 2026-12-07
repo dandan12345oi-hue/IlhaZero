@@ -1,0 +1,68 @@
+[
+  {
+    "file": "military/makarov.glb",
+    "author": "Martin Trafas (https://sketchfab.com/Bexxie)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/makarov-pm-dbf03ce95c834cb7b07edba799dcd46a",
+    "title": "Makarov PM",
+    "rotationY": 0,
+    "id": 0,
+    "length": 0.23
+  },
+  {
+    "file": "military/navy.glb",
+    "author": "Johan Pindeville (https://sketchfab.com/johanpindeville)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/revolver-navy-colt-1851-silver-c254bb8ee01a4d9db9e6bbdc652d6c11",
+    "title": "Revolver Navy Colt 1851 Silver",
+    "rotationY": 1.5707963267948966,
+    "id": 11,
+    "length": 0.34
+  },
+  {
+    "file": "military/python.glb",
+    "author": "HYQQM (https://sketchfab.com/HYQQM)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/gameready-colt-python-revolver-3def6e3980e64dfa832f298004ce1b94",
+    "title": "GameReady: Colt Python Revolver",
+    "rotationY": 3.141592653589793,
+    "id": 1,
+    "length": 0.31
+  },
+  {
+    "file": "military/9mm.glb",
+    "author": "Slava Zemlyanik (https://sketchfab.com/reijin)",
+    "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+    "source": "https://sketchfab.com/3d-models/9-mm-5124e7fe60fb4d3ab62460609d23f365",
+    "title": "9 mm",
+    "rotationY": 3.141592653589793,
+    "id": 10,
+    "length": 0.24
+  },
+  {
+    "file": "military/rainier.glb",
+    "author": "skartemka (https://sketchfab.com/skartemka)",
+    "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+    "source": "https://sketchfab.com/3d-models/rainier-ak-3d-57aef8cdf42046a39f1ad9b428756213",
+    "title": "RAINIER AK - 3D",
+    "rotationY": -1.5707963267948966,
+    "id": 5,
+    "length": 0.95
+  },
+  {
+    "file": "military/abandoned.glb",
+    "author": "Erroratten (https://sketchfab.com/erroratten)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/abandoned-building-shop-old-house-0ed14367314946b298d9a58db66da040",
+    "title": "Abandoned | Building | Shop | Old | House",
+    "rotationY": 0.0
+  },
+  {
+    "file": "military/soldier.glb",
+    "author": "Bzovius (https://sketchfab.com/Bzovius)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/russian-soldier-66df4b2856194d40a546afe2d1d77cfe",
+    "title": "Russian Soldier",
+    "rotationY": 0.0
+  }
+]

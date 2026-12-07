@@ -1,0 +1,113 @@
+[
+  {
+    "file": "military/makarov.glb",
+    "author": "Martin Trafas (https://sketchfab.com/Bexxie)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/makarov-pm-dbf03ce95c834cb7b07edba799dcd46a",
+    "title": "Makarov PM",
+    "rotationY": 0,
+    "id": 0,
+    "length": 0.23
+  },
+  {
+    "file": "military/python.glb",
+    "author": "HYQQM (https://sketchfab.com/HYQQM)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/gameready-colt-python-revolver-3def6e3980e64dfa832f298004ce1b94",
+    "title": "GameReady: Colt Python Revolver",
+    "rotationY": 3.141592653589793,
+    "id": 1,
+    "length": 0.31
+  },
+  {
+    "id": 2,
+    "file": "realista/mp5a5.glb",
+    "length": 0.66,
+    "rotationY": 3.141592653589793,
+    "author": "Operation Steel Tide / Quaternius e colaboradores",
+    "license": "CC0 1.0",
+    "source": "https://github.com/AetherRadar/operation-steel-tide"
+  },
+  {
+    "id": 3,
+    "file": "realista/mp5a5.glb",
+    "length": 0.53,
+    "rotationY": 3.141592653589793,
+    "author": "Operation Steel Tide / Quaternius e colaboradores",
+    "license": "CC0 1.0",
+    "source": "https://github.com/AetherRadar/operation-steel-tide"
+  },
+  {
+    "id": 4,
+    "file": "realista/m4a1.glb",
+    "length": 0.9,
+    "rotationY": 3.141592653589793,
+    "author": "Firewarden / Operation Steel Tide",
+    "license": "CC BY 4.0",
+    "source": "https://sketchfab.com/3d-models/m4a1-40d8ef818c7549a896371cbb1f64fec6"
+  },
+  {
+    "id": 5,
+    "file": "realista/ak47.glb",
+    "length": 0.91,
+    "rotationY": 3.141592653589793,
+    "author": "Operation Steel Tide / nisu, taradavies e Quaternius",
+    "license": "CC0 1.0",
+    "source": "https://github.com/AetherRadar/operation-steel-tide"
+  },
+  {
+    "id": 6,
+    "file": "realista/scarl.glb",
+    "length": 0.96,
+    "rotationY": 3.141592653589793,
+    "author": "AdamKokrito / Operation Steel Tide",
+    "license": "CC BY 3.0",
+    "source": "https://poly.pizza/m/ab1V8RlPDc"
+  },
+  {
+    "id": 7,
+    "file": "realista/shotgun.glb",
+    "length": 1.02,
+    "rotationY": 3.141592653589793,
+    "author": "Harry_L",
+    "license": "CC BY 4.0",
+    "source": "https://sketchfab.com/models/53b158b0d5a54b4491b09d1fb3058e29"
+  },
+  {
+    "id": 8,
+    "file": "realista/vss.glb",
+    "length": 0.94,
+    "rotationY": 3.141592653589793,
+    "author": "Operation Steel Tide / Quaternius e colaboradores",
+    "license": "CC0 1.0",
+    "source": "https://github.com/AetherRadar/operation-steel-tide"
+  },
+  {
+    "id": 9,
+    "file": "realista/awm.glb",
+    "length": 1.13,
+    "rotationY": 3.141592653589793,
+    "author": "Operation Steel Tide / Quaternius e colaboradores",
+    "license": "CC0 1.0",
+    "source": "https://github.com/AetherRadar/operation-steel-tide"
+  },
+  {
+    "id": 10,
+    "file": "realista/p226.glb",
+    "length": 0.22,
+    "rotationY": 3.141592653589793,
+    "author": "Operation Steel Tide / Quaternius e colaboradores",
+    "license": "CC0 1.0",
+    "source": "https://github.com/AetherRadar/operation-steel-tide"
+  },
+  {
+    "file": "military/navy.glb",
+    "author": "Johan Pindeville (https://sketchfab.com/johanpindeville)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/revolver-navy-colt-1851-silver-c254bb8ee01a4d9db9e6bbdc652d6c11",
+    "title": "Revolver Navy Colt 1851 Silver",
+    "rotationY": 1.5707963267948966,
+    "id": 11,
+    "length": 0.34
+  }
+]
