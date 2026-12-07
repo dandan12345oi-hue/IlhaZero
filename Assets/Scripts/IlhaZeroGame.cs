@@ -26,11 +26,25 @@ public sealed partial class IlhaZeroGame : MonoBehaviour {
     static void OnSceneLoaded(Scene scene, LoadSceneMode mode) { Boot(); }
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot() {
-        if(SceneManager.GetActiveScene().name!="IlhaZero" || FindFirstObjectByType<IlhaZeroGame>()) return;
+        if(FindFirstObjectByType<IlhaZeroGame>()) return;
         new GameObject("Ilha Zero runtime").AddComponent<IlhaZeroGame>();
     }
+    string startupFailure;
     void Awake() {
-        Instance=this; Application.targetFrameRate=60; QualitySettings.vSyncCount=0;
+        if (Instance && Instance != this) { Destroy(gameObject); return; }
+        Instance=this;
+        try { InitializeGame(); }
+        catch (Exception ex) {
+            startupFailure = ex.GetType().Name + ": " + ex.Message;
+            Debug.LogException(ex);
+        }
+    }
+    void InitializeGame() {
+        // A fallback/default scene may already contain a camera and audio listener.
+        foreach (var existing in FindObjectsByType<Camera>(FindObjectsSortMode.None)) existing.enabled = false;
+        foreach (var existing in FindObjectsByType<AudioListener>(FindObjectsSortMode.None)) existing.enabled = false;
+        Debug.Log("Ilha Zero runtime: initializing scene " + SceneManager.GetActiveScene().name);
+         Application.targetFrameRate=60; QualitySettings.vSyncCount=0;
         if(Application.isMobilePlatform) Screen.orientation=ScreenOrientation.LandscapeLeft;
         RenderSettings.ambientLight=new Color(.48f,.52f,.49f);
         RenderSettings.fog=true; RenderSettings.fogColor=new Color(.63f,.70f,.72f);
@@ -42,6 +56,8 @@ public sealed partial class IlhaZeroGame : MonoBehaviour {
         ring.material=Mat(new Color(.25f,.8f,1),true); tracerMaterial=Mat(new Color(1,.8f,.25f),true);
         UpdateZone();
         InitExpansion();
+        if (island == null || island.blocks == null || island.vehicles == null) throw new InvalidOperationException("IslandMap is missing or invalid.");
+        Debug.Log("Ilha Zero runtime: lobby ready");
     }
     float Range(float a,float b)=>(float)(a+rng.NextDouble()*(b-a));
     Material Mat(Color color,bool unlit=false) {
@@ -101,7 +117,7 @@ public sealed partial class IlhaZeroGame : MonoBehaviour {
         sprint=moveDelta.magnitude>.92f&&!aiming;
     }
     void Update() {
-        if(mode==0)return;
+        if(startupFailure != null || mode==0)return;
         if(mode==2){UpdateOnline();return;}
         if(!player)return;
         if(ended){if(Input.GetKeyDown(KeyCode.Return))Restart();return;}
@@ -165,6 +181,12 @@ public sealed partial class IlhaZeroGame : MonoBehaviour {
     }
     void Restart(){CloseNetwork();SceneManager.LoadScene(SceneManager.GetActiveScene().name);}
     void OnGUI(){
+        if (startupFailure != null) {
+            GUI.Box(R(.08f,.12f,.84f,.76f), "Ilha Zero - erro de inicializacao");
+            GUI.Label(R(.12f,.25f,.76f,.35f), startupFailure);
+            if (GUI.Button(R(.34f,.64f,.32f,.12f), "Tentar novamente")) Restart();
+            return;
+        }
         if(mode==0||mode==2&&player==null){DrawLobby();return;}
         if(!player)return;
         GUI.skin.label.fontSize=Mathf.Max(14,Screen.height/31);GUI.skin.box.fontSize=GUI.skin.label.fontSize;
