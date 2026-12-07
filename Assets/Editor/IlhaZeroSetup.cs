@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEditor.Build.Reporting;
+using UnityEditor.Build;
 using UnityEngine;
 
 public static class IlhaZeroSetup {
@@ -18,8 +19,16 @@ public static class IlhaZeroSetup {
         // Do not replace a previously edited scene.
         if(!File.Exists(ScenePath)){
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            new GameObject("Ilha Zero runtime").AddComponent<IlhaZeroGame>();
             EditorSceneManager.SaveScene(scene,ScenePath);
-        } else EditorSceneManager.OpenScene(ScenePath);
+        } else {
+            var scene=EditorSceneManager.OpenScene(ScenePath);
+            if(!scene.GetRootGameObjects().Any(g=>g.GetComponentInChildren<IlhaZeroGame>(true))) {
+                new GameObject("Ilha Zero runtime").AddComponent<IlhaZeroGame>();
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+            }
+        }
         EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(ScenePath,true)};
         CreateMaterial("LitTemplate","Standard");
         CreateMaterial("UnlitTemplate","Unlit/Color");
@@ -28,8 +37,9 @@ public static class IlhaZeroSetup {
         PlayerSettings.companyName="Ilha Zero Studio";
         PlayerSettings.defaultInterfaceOrientation=UIOrientation.LandscapeLeft;
         PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android,"com.ilhazero.prototype");
-        PlayerSettings.bundleVersion="0.2.0";
-        PlayerSettings.Android.bundleVersionCode=2;
+        PlayerSettings.bundleVersion="0.2.1";
+        PlayerSettings.Android.bundleVersionCode=3;
+        PlayerSettings.Android.forceInternetPermission=true;
         // Runtime uses the legacy Input API. The default Unity input system is sufficient.
         AssetDatabase.SaveAssets();
         Debug.Log("Ilha Zero: cena pronta. Pressione Play.");
@@ -37,7 +47,9 @@ public static class IlhaZeroSetup {
     static void CreateMaterial(string name,string shader) {
         string path="Assets/Resources/"+name+".mat";
         if(File.Exists(path))return;
-        var s=Shader.Find(shader);if(s)AssetDatabase.CreateAsset(new Material(s),path);
+        var s=Shader.Find(shader);
+        if(!s)throw new BuildFailedException("Ilha Zero: shader ausente: "+shader);
+        AssetDatabase.CreateAsset(new Material(s),path);
     }
     static void BuildAnimationController() {
         const string controllerPath="Assets/Resources/OperatorController.controller";
