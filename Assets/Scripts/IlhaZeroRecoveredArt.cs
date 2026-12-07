@@ -1,7 +1,14 @@
 using UnityEngine;
 
 public sealed partial class IlhaZeroGame {
-    Texture2D recoveredGround, recoveredNormal, recoveredRoad;
+    Texture2D recoveredGround, recoveredNormal, recoveredRoad, recoveredLobby;
+    bool recoveredLobbyChecked;
+    void DrawRecoveredLobbyArt() {
+        if(!recoveredLobbyChecked){recoveredLobbyChecked=true;recoveredLobby=Resources.Load<Texture2D>("Recovered/art/costa-lobby");}
+        if(!recoveredLobby)return;
+        GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),recoveredLobby,ScaleMode.ScaleAndCrop);
+        Color old=GUI.color; GUI.color=new Color(0,0,0,.65f); GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture); GUI.color=old;
+    }
     Material recoveredGroundMaterial, recoveredRoadMaterial;
     void ApplyRecoveredSurface(GameObject go, MapBlock b) {
         if (b.name != "Solo" && !b.name.StartsWith("Estrada")) return;
